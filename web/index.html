@@ -525,6 +525,8 @@ footer { color: var(--text-3); font-size: 12.5px; padding: 30px 0 40px; }
   <a class="tab" href="#about" data-tab="about" role="tab">About</a>
   <a class="xlink" href="../us/" title="Snow odds at 129 resorts across the lower 48">Snowband US</a>
 </div></nav>
+<script>/* opened as a file on the laptop: the US page sits in us-web/ there, us/ online */
+if (location.protocol === "file:") document.querySelectorAll("a.xlink").forEach(a => a.href = "../us-web/index.html");</script>
 
 <main class="wrap">
 <section id="outlook" data-tab="forecast">
