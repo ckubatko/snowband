@@ -7,25 +7,27 @@
 <meta name="description" content="Calibrated week 2 to 4 snowfall, powder-day and temperature odds for every big-vertical ski resort in the lower 48, with each resort's track record.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #eef2f3; --panel: #ffffff; --ink: #16242e; --ink-2: #4a5a66; --ink-3: #74828c;
-  --rule: #d3dbe0; --land: #fbfcfc; --state: #d5dde2; --sea: #e3eaee; --coast: #8e9ca6;
+  --paper: #f5f6fa; --panel: #ffffff; --ink: #1b2445; --ink-2: #4b5373; --ink-3: #7a8099;
+  --rule: #dcdfea; --land: #fdfdff; --state: #d9dcea; --sea: #e7e9f3; --coast: #8f95b2;
   --warn: #c2362b; --watch: #c77a12; --adv: #6a52b3;
   --snowy-3: #5a2bb0; --snowy-2: #8b63d6; --snowy-1: #cbbcf0;
   --mid: #c5ccd1;
   --dry-1: #f3b9ae; --dry-2: #df5f4e; --dry-3: #ad271c;
   --cold-3: #2563ad; --cold-2: #5d93d0; --cold-1: #b3cdea;
   --warm-1: #efb7a8; --warm-2: #d9705a; --warm-3: #ad3626;
-  --signal: #e4572e;
-  --f-head: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --f-body: "Public Sans", system-ui, sans-serif;
+  --signal: #d1546a;
+  --f-head: "Unbounded", "Figtree", system-ui, sans-serif;
+  --f-body: "Figtree", system-ui, sans-serif;
+  --night: #141c38; --dusk: #1b2445; --glow: #f08a8a; --peach: #f6c28b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #121b22; --panel: #18232c; --ink: #e8edf0; --ink-2: #b2bec6; --ink-3: #8795a0;
-    --rule: #2a3843; --land: #1d2933; --state: #2c3a45; --sea: #111a21; --coast: #5b6b77;
+    --paper: #11162b; --panel: #192040; --ink: #eceef8; --ink-2: #b7bbd4; --ink-3: #8489a8;
+    --rule: #2a3156; --land: #1d2547; --state: #2c3460; --sea: #0d1226; --coast: #5c6390;
+    --signal: #f08a8a;
     --warn: #f0776b; --watch: #f0b25a; --adv: #a993ee;
     --snowy-3: #c9b3fb; --snowy-2: #8f6fe2; --snowy-1: #4a3683;
     --mid: #4b5964;
@@ -43,17 +45,17 @@ a:hover { text-decoration-thickness: 2px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
 /* headline bar */
-.ticker { background: var(--ink); color: var(--paper); font-size: 14px; display: flex; align-items: stretch; overflow: hidden; }
-.ticker .tag { flex: none; padding: 9px 14px; font: 600 15px/1.2 var(--f-head); letter-spacing: .02em; background: var(--signal); color: #fff; }
+.ticker { background: var(--night); color: #eceef8; font-size: 14px; display: flex; align-items: stretch; overflow: hidden; }
+.ticker .tag { flex: none; padding: 10px 14px; font: 600 12px/1.2 var(--f-head); letter-spacing: .02em; background: linear-gradient(90deg, #d1546a, #e0805f); color: #fff; }
 .ticker .track { flex: 1; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .ticker .run { display: inline-flex; gap: 34px; white-space: nowrap; padding: 9px 0 9px 24px; animation: tick var(--dur, 60s) linear infinite; }
 .ticker:hover .run, .ticker:focus-within .run { animation-play-state: paused; }
 .ticker .it { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; padding: 0; }
 .ticker .it b { font-weight: 600; }
 .ticker .it .ev { font-weight: 600; margin-right: 6px; }
-.ticker .ev.warn { color: var(--warn); } .ticker .ev.watch { color: var(--watch); } .ticker .ev.adv { color: var(--adv); }
+.ticker .ev.warn { color: #ff8f84; } .ticker .ev.watch { color: #ffc56b; } .ticker .ev.adv { color: #c3b0ff; }
 .ticker .when { opacity: .7; }
-@media (prefers-color-scheme: dark) { .ticker { background: #0b1217; color: var(--ink); } }
+@media (prefers-color-scheme: dark) { .ticker { background: #0a0e1f; color: var(--ink); } }
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker .run { animation: none; } .ticker .track { overflow-x: auto; } }
 .alertbox { border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; font-size: 13.5px; border: 1px solid var(--warn); color: var(--ink); }
@@ -65,10 +67,34 @@ a:hover { text-decoration-thickness: 2px; }
 .alertsrc { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); } .alertbox.watch { border-color: var(--watch); } .alertbox.watch b { color: var(--watch); }
 .alertbox.adv { border-color: var(--adv); } .alertbox.adv b { color: var(--adv); }
 
+/* alpenglow hero */
+header.hero { position: relative; overflow: hidden; color: #fff; padding: 18px 0 92px;
+  background: radial-gradient(900px 260px at 72% 108%, rgba(246,194,139,.75) 0%, transparent 60%),
+              radial-gradient(1200px 340px at 30% 118%, rgba(240,138,138,.55) 0%, transparent 62%),
+              linear-gradient(180deg, var(--night) 0%, var(--dusk) 48%, #3d3a6b 78%, #8a5a7c 100%); }
+.stars { position: absolute; inset: 0 0 40% 0; pointer-events: none; opacity: .6;
+  background-image: radial-gradient(1.2px 1.2px at 30px 24px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 140px 70px, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 260px 18px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 380px 52px, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 470px 12px, #fff 50%, transparent 51%);
+  background-size: 520px 90px; }
+.peaks { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 92px; display: block; }
+.hero-in { position: relative; z-index: 1; }
+.hero .mast { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; border: 0; padding: 6px 0 0; }
+.hero .mark { color: #fff; }
+.hero .mark span { color: var(--peach); font-weight: 500; }
+header.hero .mast .meta { color: #d6d8ee; font-size: 13.5px; }
+header.hero .mast .mark span { color: var(--peach); }
+header.hero .mast .westlink { color: #fff; border-color: rgba(255,255,255,.45); }
+.hero .mast .westlink:hover { border-color: var(--peach); color: var(--peach); }
+.tag-line { margin: 10px 0 0; color: #f3dbe0; font-size: 16px; max-width: 60ch; }
+.hero .views { border-bottom: 1px solid rgba(255,255,255,.18); margin-top: 14px; }
+header.hero .views button { color: #cfd2ea; font-size: 14px; }
+header.hero .views button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--peach); }
+
 /* masthead */
 header.mast { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   padding: 18px 0 10px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
-.mark { font: 700 34px/1 var(--f-head); letter-spacing: -0.01em; margin: 0; }
+.mark { font: 700 24px/1 var(--f-head); letter-spacing: -0.01em; margin: 0; }
 .mark span { font-weight: 500; color: var(--ink-3); }
 .mast .meta { color: var(--ink-2); font-size: 14px; }
 .mast .meta a { white-space: nowrap; }
@@ -76,8 +102,8 @@ header.mast { display: flex; align-items: baseline; justify-content: space-betwe
 .mast .westlink:hover { border-color: var(--signal); }
 
 /* lead */
-.lead { padding: 26px 0 8px; max-width: 900px; }
-.lead h1 { font: 600 clamp(28px, 3.4vw, 42px)/1.06 var(--f-head); letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; }
+.lead { padding: 20px 0 6px; max-width: 900px; }
+.lead h1 { font: 600 clamp(22px, 2.6vw, 32px)/1.15 var(--f-head); letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; }
 .lead p { margin: 0; color: var(--ink-2); max-width: 62ch; }
 
 /* controls */
@@ -116,10 +142,10 @@ svg.map circle.sel { fill: none; stroke: var(--signal); stroke-width: 2.5; point
 .legend .hollow { width: 11px; height: 11px; border-radius: 50%; border: 1.4px solid var(--ink-3); display: inline-block; vertical-align: -1px; }
 
 aside.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 18px 16px; position: sticky; top: 12px; }
-.panel h2 { font: 700 30px/1.02 var(--f-head); margin: 0; }
+.panel h2 { font: 700 22px/1.02 var(--f-head); margin: 0; }
 .panel .sub { color: var(--ink-2); font-size: 14px; margin: 4px 0 12px; }
 .win { border-top: 1px solid var(--rule); padding: 12px 0 10px; }
-.win h3 { font: 600 19px/1.1 var(--f-head); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; }
+.win h3 { font: 600 14px/1.1 var(--f-head); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; }
 .win h3 span { font: 400 13px var(--f-body); color: var(--ink-3); }
 .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: 14px; margin: 7px 0; }
 .row .k { color: var(--ink-2); }
@@ -131,20 +157,20 @@ aside.panel { background: var(--panel); border: 1px solid var(--rule); border-ra
 .trust { font-size: 12.5px; color: var(--ink-3); }
 .snownow { display: grid; gap: 4px; padding: 10px 0 8px; border-top: 1px solid var(--rule); font-size: 14px; }
 .snownow .k { display: inline-block; width: 110px; color: var(--ink-2); }
-.snownow b { font: 600 20px var(--f-head); }
+.snownow b { font: 600 14px var(--f-head); }
 .snownow .pc { font-size: 13px; color: var(--ink-2); margin-left: 6px; }
 .snownow .pc.hi { color: var(--snowy-3); } .snownow .pc.lo { color: var(--dry-3); }
 .snownow .trust { margin: 4px 0 0; }
 .views { display: flex; gap: 4px; margin: 12px 0 0; border-bottom: 1px solid var(--rule); }
-.views button { font: 600 18px var(--f-head); letter-spacing: .01em; color: var(--ink-2); background: none; border: 0; padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.views button { font: 600 13px var(--f-head); letter-spacing: .01em; color: var(--ink-2); background: none; border: 0; padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .views button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--signal); }
 .tripform { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; padding: 8px 0 14px; }
 .tripform label, .flabel { display: grid; gap: 4px; font-size: 13.5px; color: var(--ink-2); }
 .tripform input, .tripform select { font: 15px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 12px; min-height: 42px; }
 .trippicks { display: grid; gap: 12px; }
 .pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) 260px; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; }
-.pick .rank { font: 700 34px/1 var(--f-head); color: var(--snowy-3); text-align: center; }
-.pick h3 { font: 600 23px/1.1 var(--f-head); margin: 0; }
+.pick .rank { font: 700 24px/1 var(--f-head); color: var(--snowy-3); text-align: center; }
+.pick h3 { font: 600 17px/1.1 var(--f-head); margin: 0; }
 .pick .st { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; }
 .pick ul { margin: 0; padding-left: 16px; font-size: 14px; color: var(--ink-2); }
 .pick .side { display: grid; gap: 6px; font-size: 12.5px; color: var(--ink-3); }
@@ -158,8 +184,8 @@ aside.panel { background: var(--panel); border: 1px solid var(--rule); border-ra
 .bets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .bet { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
 .bet:hover { border-color: var(--snowy-2); }
-.bet .rank { font: 700 28px/1 var(--f-head); color: var(--snowy-3); float: right; }
-.bet h3 { font: 600 21px/1.1 var(--f-head); margin: 0 0 2px; }
+.bet .rank { font: 700 20px/1 var(--f-head); color: var(--snowy-3); float: right; }
+.bet h3 { font: 600 15px/1.1 var(--f-head); margin: 0 0 2px; }
 .bet .st { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
 .bet ul { margin: 0; padding-left: 16px; font-size: 13.5px; color: var(--ink-2); }
 .bet li { margin: 2px 0; }
@@ -171,7 +197,7 @@ aside.panel { background: var(--panel); border: 1px solid var(--rule); border-ra
 .chart .ax { font: 11px var(--f-body); fill: var(--ink-3); }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }
 .calls { border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 4px; font-size: 13.5px; }
-.calls h4, .snownow h4 { font: 600 17px var(--f-head); margin: 0 0 6px; }
+.calls h4, .snownow h4 { font: 600 12px var(--f-head); margin: 0 0 6px; }
 .calls ul { list-style: none; margin: 0; padding: 0; }
 .calls li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px dashed var(--rule); }
 .calls .mk { font-weight: 700; }
@@ -183,7 +209,7 @@ aside.panel { background: var(--panel); border: 1px solid var(--rule); border-ra
 
 /* table */
 section.block { padding: 44px 0 10px; }
-section.block h2 { font: 600 34px/1.05 var(--f-head); margin: 0 0 6px; }
+section.block h2 { font: 600 24px/1.05 var(--f-head); margin: 0 0 6px; }
 section.block > p { margin: 0 0 16px; color: var(--ink-2); max-width: 66ch; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
 .tools input, .tools select { font: 15px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule);
@@ -212,7 +238,7 @@ td.num { font-variant-numeric: tabular-nums; }
 .trustgrid .c { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .trustgrid .c i { height: 8px; border-radius: 4px; background: var(--snowy-2); display: block; }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin-top: 22px; font-size: 14.5px; color: var(--ink-2); }
-.notes h3 { font: 600 20px var(--f-head); color: var(--ink); margin: 0 0 4px; }
+.notes h3 { font: 600 14px var(--f-head); color: var(--ink); margin: 0 0 4px; }
 .notes p { margin: 0; }
 footer { margin-top: 50px; padding: 18px 0 40px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
@@ -224,23 +250,35 @@ footer { margin-top: 50px; padding: 18px 0 40px; border-top: 1px solid var(--rul
 @media (max-width: 520px) {
   .wrap { padding: 0 14px; }
   .seg button { padding: 8px 10px; font-size: 14px; }
-  .mark { font-size: 28px; }
+  .mark { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="ticker" id="ticker" aria-label="Headlines"><span class="tag">Right now</span><div class="track"><div class="run" id="run"></div></div></div>
-<div class="wrap">
-  <header class="mast">
+<header class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+  <div class="mast">
     <p class="mark">Snowband <span>US</span></p>
     <div class="meta"><span id="meta"></span> <a class="westlink" href="../web/index.html">Snowband West</a></div>
-  </header>
+  </div>
+  <p class="tag-line">Snow odds one to four weeks out at the biggest ski resorts in the lower 48, tested against 20 past winters.</p>
   <nav class="views" aria-label="Site sections">
     <button data-view="outlook" aria-pressed="true">Outlook</button>
     <button data-view="trip" aria-pressed="false">Trip planner</button>
   </nav>
-
+  </div>
+  <svg class="peaks" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 L120 40 L210 66 L330 14 L430 62 L540 30 L660 70 L780 10 L900 58 L1010 26 L1130 66 L1250 20 L1360 54 L1440 34 L1440 120 L0 120Z" fill="#3b3a6e" opacity=".9"/>
+    <path d="M120 40 L146 49 L131 53 L118 52 L106 58 L92 53Z M330 14 L358 30 L341 34 L328 30 L316 36 L298 31Z M540 30 L574 44 L556 48 L542 41 L529 47 L510 42Z M780 10 L814 26 L795 30 L780 28 L767 34 L746 29Z M1010 26 L1044 40 L1026 44 L1012 36 L999 42 L979 37Z M1250 20 L1281 32 L1263 36 L1248 35 L1236 41 L1216 36Z" fill="#f7b3b0" opacity=".85"/>
+    <path d="M0 100 L90 76 L200 92 L300 48 L380 84 L470 60 L600 98 L720 40 L840 90 L960 56 L1070 94 L1190 50 L1300 86 L1440 64 L1440 120 L0 120Z" fill="#262c58"/>
+    <path d="M300 48 L326 61 L310 65 L297 64 L285 70 L268 65Z M720 40 L759 58 L737 62 L720 60 L705 66 L682 61Z M960 56 L996 69 L974 73 L958 67 L944 73 L922 68Z M1190 50 L1226 63 L1204 67 L1188 64 L1174 70 L1151 65Z" fill="#ffd8c6"/>
+    <path d="M0 114 L160 100 L320 110 L520 94 L700 108 L900 96 L1120 112 L1300 100 L1440 108 L1440 120 L0 120Z" style="fill:var(--paper)"/>
+  </svg>
+</header>
+<div class="wrap">
   <div id="view-outlook">
   <div class="lead">
     <h1 id="headline">Snow odds one to four weeks out, at every big US ski resort</h1>
