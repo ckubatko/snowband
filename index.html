@@ -181,6 +181,10 @@ aside.panel { background: var(--panel); border: 1px solid var(--rule); border-ra
 .chart { position: relative; }
 .chart h3 { font: 600 14.5px var(--f-body); margin: 0 0 2px; }
 .chart h3 span { font-weight: 400; color: var(--ink-3); }
+.chart .read { font-size: 13px; color: var(--ink-2); margin: 0 0 4px; min-height: 1.45em; font-variant-numeric: tabular-nums; }
+.chart .read b { color: var(--ink); font-weight: 600; }
+.chart .read .sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 10px; }
+.chart .read .sw:first-of-type { margin-left: 6px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .ax { font: 11px var(--f-body); fill: var(--ink-3); }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }
@@ -993,14 +997,27 @@ function nzChart(el, title, series, o = {}) {
   series.filter(s => s.cls === "obs").forEach(s => { for (let i = s.y.length - 1; i >= 0; i--) if (s.y[i] != null) {
     const t = nzd(s.x[i]).getTime(); if (t >= x0 && t <= x1) g += `<circle cx="${X(t)}" cy="${Y(s.y[i])}" r="3.5" fill="var(--ink)" stroke="var(--paper)" stroke-width="1.5"/>`; break; } });
   const div = document.createElement("div"); div.className = "chart";
-  div.innerHTML = `<h3>${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title.replace(/<[^>]+>/g, "")}">${g}<line class="cross" y1="${T}" y2="${H - B}" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  div.innerHTML = `<h3>${title}</h3><p class="read"></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title.replace(/<[^>]+>/g, "")}">${g}<line class="cross" y1="${T}" y2="${H - B}" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg><div class="tip" hidden></div>`;
   el.appendChild(div);
-  const svg = div.querySelector("svg"), cross = svg.querySelector(".cross"), tip = div.querySelector(".tip");
+  const svg = div.querySelector("svg"), cross = svg.querySelector(".cross"), tip = div.querySelector(".tip"), read = div.querySelector(".read");
+  const SW = {obs: "var(--ink)", ec: "var(--signal)", gf: "var(--cold-2)", last: "var(--ink-3)"};
+  const at = t => { const rows = []; let day = null;
+    series.filter(s => s.y && s.name).forEach(s => {
+      let bi = -1, bd = Infinity; s.x.forEach((d, i) => { const tt = nzd(d).getTime(); if (tt < x0 || tt > x1 || s.y[i] == null) return; const dd = Math.abs(tt - t); if (dd < bd) { bd = dd; bi = i; } });
+      if (bi >= 0 && bd < 1.5 * 864e5) { day = day ?? s.x[bi]; rows.push([s, bi]); } });
+    return [day, rows]; };
+  const showRead = (t, hover) => { const [day, rows] = at(t);
+    if (!rows.length) { read.innerHTML = hover ? "" : read.innerHTML; return; }
+    read.innerHTML = `<b>${nzday(day)}</b>` + rows.map(([s, i]) => `<span class="sw" style="background:${SW[s.cls] || "var(--ink-2)"}"></span>${s.name} <b>${nzf(s.y[i], o.dec ?? 1)}</b>`).join(""); };
+  // default readout: the latest observed day (or the first day shown)
+  const lastObs = (() => { const s = series.find(z => z.cls === "obs"); if (!s) return x0; for (let i = s.y.length - 1; i >= 0; i--) if (s.y[i] != null) return nzd(s.x[i]).getTime(); return x0; })();
+  showRead(lastObs, false);
   svg.style.touchAction = "pan-y";
   svg.addEventListener("pointermove", e => {
     const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
-    if (px < L || px > W - R) { cross.setAttribute("visibility", "hidden"); tip.hidden = true; return; }
+    if (px < L || px > W - R) { cross.setAttribute("visibility", "hidden"); tip.hidden = true; showRead(lastObs, false); return; }
     const t = x0 + (px - L) / (W - L - R) * (x1 - x0);
+    showRead(t, true);
     let best = null, rows = [];
     series.filter(s => s.y && s.name).forEach(s => {
       let bi = -1, bd = Infinity; s.x.forEach((d, i) => { const tt = nzd(d).getTime(); if (tt < x0 || tt > x1) return; const dd = Math.abs(tt - t); if (dd < bd && s.y[i] != null) { bd = dd; bi = i; } });
@@ -1011,7 +1028,7 @@ function nzChart(el, title, series, o = {}) {
     tip.innerHTML = `<b>${nzday(best)}</b><br>${rows.join("<br>")}`; tip.hidden = false;
     const left = cx / W * r.width; tip.style.left = Math.min(Math.max(0, left + 10), r.width - tip.offsetWidth) + "px"; tip.style.top = "26px";
   });
-  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; });
+  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; showRead(lastObs, false); });
   svg.addEventListener("pointerdown", e => svg.dispatchEvent(new PointerEvent("pointermove", {clientX: e.clientX, clientY: e.clientY})));
 }
 const nzNow = (I, k) => { if (!I || !I[k]) return ""; for (let i = I[k].length - 1; i >= 0; i--) if (I[k][i] != null) return ` <span>now <b style="color:var(--ink)">${nzf(I[k][i])}</b> (${nzday(I.dates[i])})</span>`; return ""; };
